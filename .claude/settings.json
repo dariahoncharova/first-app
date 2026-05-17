@@ -9,15 +9,14 @@
     ]
   },
   "hooks": {
-    "PostToolUse": [
+    "Stop": [
       {
-        "matcher": "Edit|Write",
         "hooks": [
           {
             "type": "command",
-            "command": "f=$(jq -r '.tool_input.file_path // empty'); if [ -n \"$f\" ]; then cd \"/Users/dariahoncharova/Desktop/First App\" && git add \"$f\" 2>/dev/null && if ! git diff --staged --quiet; then git commit -m \"Update ${f##*/}\" && git push origin main; fi; fi",
-            "timeout": 30,
-            "statusMessage": "Committing and pushing changes..."
+            "command": "cd \"/Users/dariahoncharova/Desktop/First App\" && git add -u && if ! git diff --staged --quiet; then files=$(git diff --staged --name-only | head -5 | tr '\\n' ' ' | sed 's/ $//'); git commit -m \"Auto-save: $files\" && git push origin main; fi",
+            "timeout": 60,
+            "statusMessage": "Saving and pushing to GitHub..."
           }
         ]
       }
