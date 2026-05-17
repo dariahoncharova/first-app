@@ -1,6 +1,6 @@
-# React + Vite
+# First App — Habit Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + Vite habit tracking app with streak support and local storage persistence.
 
 Currently, two official plugins are available:
 
